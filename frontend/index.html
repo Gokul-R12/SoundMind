@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMind — Mood-Based Tamil Music</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .features-section {
+      padding: 80px 60px;
+      background: var(--bg-surface);
+    }
+    .features-section h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    .features-section .sub {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-bottom: 52px;
+      font-size: 16px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      transition: all var(--transition);
+    }
+    .feature-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .mood-section {
+      padding: 80px 60px;
+    }
+    .mood-section h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    .mood-section .sub {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+      font-size: 16px;
+    }
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+    .mood-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .mood-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: var(--accent-gold-dim);
+    }
+    .cta-section {
+      padding: 80px 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #111827 0%, #0d1526 100%);
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: 42px; margin-bottom: 16px; }
+    .cta-section p { color: var(--text-secondary); font-size: 17px; margin-bottom: 36px; }
+    .landing-footer {
+      padding: 24px 60px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      .features-section, .mood-section, .cta-section { padding: 60px 24px; }
+      .landing-footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-page">
+
+    <!-- NAV -->
+    <nav class="landing-nav">
+      <div class="nav-logo">
+        <div class="logo-icon">🎵</div>
+        <span>SoundMind</span>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        <a href="login.html?admin=1" class="btn btn-ghost btn-sm">Admin</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span>🎶</span> Mood-Based Tamil Music AI
+        </div>
+        <h1>
+          Music that <span class="accent">feels</span><br>
+          what you feel
+        </h1>
+        <p>
+          Tell SoundMind how you're feeling — happy, sad, stressed, or nostalgic — and discover the perfect Tamil songs that match your mood, every single time.
+        </p>
+        <div class="hero-cta">
+          <a href="register.html" class="btn btn-primary btn-lg">Start Listening Free</a>
+          <a href="login.html" class="btn btn-secondary btn-lg">Sign In</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-disc"></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+      <h2>Everything you need. Nothing you don't.</h2>
+      <p class="sub">Built for Tamil music lovers who want a smarter listening experience.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,166,35,0.15);">🤖</div>
+          <h3>AI Mood Detection</h3>
+          <p>Our chatbot reads your feelings and recommends the right Tamil songs — no manual searching needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(0,212,180,0.15);">🔥</div>
+          <h3>Trending Tamil Songs</h3>
+          <p>Stay updated with real-time trending Tamil music fetched directly from YouTube.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,92,252,0.15);">❤️</div>
+          <h3>Favorites Collection</h3>
+          <p>Save songs you love and revisit them anytime from your personal favorites library.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,92,108,0.15);">📜</div>
+          <h3>Listening History</h3>
+          <p>Pick up where you left off with your complete recent songs history always at hand.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(0,212,180,0.15);">▶️</div>
+          <h3>In-App Playback</h3>
+          <p>Play any song directly inside SoundMind using the YouTube embed player — zero redirects.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,166,35,0.15);">🌙</div>
+          <h3>10 Mood Profiles</h3>
+          <p>Happy, Sad, Stressed, Calm, Energetic, Romantic, Lonely, Nostalgic, Focused, Angry — we've got them all.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOODS -->
+    <section class="mood-section">
+      <h2>How are you feeling today?</h2>
+      <p class="sub">Click a mood and let SoundMind curate the perfect Tamil playlist for you.</p>
+      <div class="mood-pills">
+        <div class="mood-pill">😊 Happy</div>
+        <div class="mood-pill">😢 Sad</div>
+        <div class="mood-pill">😰 Stressed</div>
+        <div class="mood-pill">🌿 Calm</div>
+        <div class="mood-pill">⚡ Energetic</div>
+        <div class="mood-pill">💕 Romantic</div>
+        <div class="mood-pill">🌙 Lonely</div>
+        <div class="mood-pill">📻 Nostalgic</div>
+        <div class="mood-pill">🎯 Focused</div>
+        <div class="mood-pill">🔥 Angry</div>
+      </div>
+      <div style="text-align:center;">
+        <a href="register.html" class="btn btn-primary btn-lg">Try It Free →</a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2>Ready to find your sound?</h2>
+      <p>Join SoundMind and let music understand you like never before.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+        <a href="login.html" class="btn btn-secondary btn-lg">Sign In</a>
+        <a href="login.html?admin=1" class="btn btn-ghost btn-lg">Admin Portal</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🎵</span>
+        <strong style="font-family:var(--font-display);color:var(--text-secondary);">SoundMind</strong>
+      </div>
+      <span>© 2024 SoundMind. Built for Tamil music lovers.</span>
+      <span>Powered by YouTube Data API v3</span>
+    </footer>
+
+  </div>
+</body>
+</html>

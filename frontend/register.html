@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMind — Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-box { max-width: 560px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    .step-indicator {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .step-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+    .step-dot.active { background: var(--accent-gold); width: 22px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-mark">🎵</div>
+        <h1>Create Account</h1>
+        <p>Join SoundMind and discover Tamil music for your mood</p>
+      </div>
+
+      <div id="alert" class="alert"></div>
+
+      <form id="register-form" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="full_name" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-input" placeholder="Choose a username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="your@email.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Min. 6 characters" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="confirm_password" class="form-input" placeholder="Repeat password" required />
+          </div>
+        </div>
+
+        <div style="background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:18px;">
+          <p style="font-size:12px;color:var(--accent-gold);font-weight:600;margin-bottom:12px;">🔐 Recovery Questions (for forgot password)</p>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Favorite Artist</label>
+            <input type="text" id="favorite_artist" class="form-input" placeholder="e.g. A.R. Rahman" required />
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Favorite Song</label>
+            <input type="text" id="favorite_song" class="form-input" placeholder="e.g. Vennilave" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Favorite Genre</label>
+            <select id="favorite_genre" class="form-input" required>
+              <option value="">Select genre</option>
+              <option>Melody</option>
+              <option>Kuthu</option>
+              <option>Classical</option>
+              <option>Romantic</option>
+              <option>Instrumental</option>
+              <option>Folk</option>
+              <option>Devotional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Language</label>
+          <select id="preferred_language" class="form-input">
+            <option value="Tamil" selected>Tamil</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Malayalam">Malayalam</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="submit-btn">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+      <div class="auth-footer" style="margin-top:8px;">
+        <a href="index.html">← Back to home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (getSession()) window.location.href = "dashboard.html";
+
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Creating account…";
+
+      const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
+        username: document.getElementById("username").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+        confirm_password: document.getElementById("confirm_password").value,
+        favorite_artist: document.getElementById("favorite_artist").value.trim(),
+        favorite_song: document.getElementById("favorite_song").value.trim(),
+        favorite_genre: document.getElementById("favorite_genre").value,
+        preferred_language: document.getElementById("preferred_language").value,
+      };
+
+      try {
+        const data = await apiCall("/auth/register", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        if (data.success) {
+          showAlert("#alert", "success", data.message);
+          setTimeout(() => window.location.href = "login.html", 1500);
+        } else {
+          showAlert("#alert", "error", data.message || "Registration failed");
+        }
+      } catch (err) {
+        showAlert("#alert", "error", "Network error. Is the backend running?");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>

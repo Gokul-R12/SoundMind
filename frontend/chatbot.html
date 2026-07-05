@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMind — AI Chatbot</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { overflow: hidden; }
+    .app-layout { height: 100vh; overflow: hidden; }
+    .main-content { padding: 24px; display: flex; flex-direction: column; height: 100vh; }
+    .chat-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎵</div>
+      <span>SoundMind</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="window.location.href='dashboard.html'">
+        <span class="nav-icon">🏠</span> <span>Dashboard</span>
+      </div>
+      <div class="nav-item active" id="nav-chatbot">
+        <span class="nav-icon">🤖</span> <span>AI Chatbot</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="logout()">
+        <div class="user-avatar" id="sidebar-avatar">?</div>
+        <div class="user-info">
+          <div class="name" id="sidebar-name">…</div>
+          <div class="role">Sign out</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="chat-page-header">
+      <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back to Dashboard</a>
+      <button class="btn btn-ghost btn-sm" onclick="clearChat()">🗑 Clear Chat</button>
+    </div>
+
+    <div class="chat-window" style="flex:1;">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="chat-bot-info">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <div class="bot-name">MoodBot</div>
+            <div class="bot-status">● Online — Powered by SoundMind AI</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="sendQuickMood('happy')">😊</button>
+          <button class="btn btn-ghost btn-sm" onclick="sendQuickMood('sad')">😢</button>
+          <button class="btn btn-ghost btn-sm" onclick="sendQuickMood('energetic')">⚡</button>
+          <button class="btn btn-ghost btn-sm" onclick="sendQuickMood('romantic')">💕</button>
+          <button class="btn btn-ghost btn-sm" onclick="sendQuickMood('calm')">🌿</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          rows="1"
+          placeholder="Tell me how you're feeling… e.g. I'm feeling so happy today!"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="chat-send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- HIDDEN YouTube Player -->
+<div id="yt-hidden-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;pointer-events:none;"></div>
+
+<!-- MUSIC BAR -->
+<div id="music-bar" class="music-bar">
+  <img id="bar-thumb" src="" alt="" class="bar-thumb" />
+  <div class="bar-info">
+    <div class="bar-title" id="bar-title"></div>
+    <div class="bar-channel" id="bar-channel"></div>
+  </div>
+  <div class="bar-controls">
+    <button class="bar-btn" id="bar-play-pause" onclick="barTogglePlay()" title="Play / Pause">▶</button>
+    <button class="bar-btn" onclick="stopSong()" title="Stop">⏹</button>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

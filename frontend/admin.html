@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMind — Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .admin-tab {
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition);
+      margin-bottom: -1px;
+    }
+    .admin-tab.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+    }
+    .admin-tab:hover { color: var(--text-primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎵</div>
+      <span>SoundMind</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Admin</div>
+      <div class="nav-item active">
+        <span class="nav-icon">⚙️</span> <span>Admin Panel</span>
+      </div>
+      <div class="nav-item" onclick="showTab('users')">
+        <span class="nav-icon">👥</span> <span>Users</span>
+      </div>
+      <div class="nav-item" onclick="showTab('activity')">
+        <span class="nav-icon">📊</span> <span>Activity</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="logout()">
+        <div class="user-avatar" style="background:linear-gradient(135deg,var(--accent-gold),#ff8c42);color:#000;">A</div>
+        <div class="user-info">
+          <div class="name">Administrator</div>
+          <div class="role">Sign out</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <!-- Header -->
+    <div class="welcome-banner" style="margin-bottom:28px;">
+      <div class="welcome-greeting">Admin Portal</div>
+      <div class="welcome-name">SoundMind Control Panel</div>
+      <div class="welcome-sub">Manage users, monitor activity, and oversee platform health.</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(0,212,180,0.15);">👥</div>
+        <div class="stat-value" id="stat-users">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245,166,35,0.15);">🎵</div>
+        <div class="stat-value" id="stat-plays">—</div>
+        <div class="stat-label">Total Plays</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(124,92,252,0.15);">🤖</div>
+        <div class="stat-value" id="stat-chats">—</div>
+        <div class="stat-label">Chatbot Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,92,108,0.15);">❤️</div>
+        <div class="stat-value" id="stat-favs">—</div>
+        <div class="stat-label">Total Favorites</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <div class="admin-tab active" id="tab-users" onclick="showTab('users')">👥 Users</div>
+      <div class="admin-tab" id="tab-plays" onclick="showTab('plays')">🎵 Recent Plays</div>
+      <div class="admin-tab" id="tab-chats" onclick="showTab('chats')">🤖 Chatbot Activity</div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="tab-panel active" id="panel-users">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Genre</th>
+              <th>Language</th>
+              <th>Role</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted);">
+              <div class="spinner" style="margin:0 auto 8px;"></div> Loading…
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Plays Table -->
+    <div class="tab-panel" id="panel-plays">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Song Title</th>
+              <th>Channel</th>
+              <th>Mood</th>
+              <th>Played At</th>
+            </tr>
+          </thead>
+          <tbody id="plays-tbody">
+            <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted);">
+              <div class="spinner" style="margin:0 auto 8px;"></div> Loading…
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chatbot Activity -->
+    <div class="tab-panel" id="panel-chats">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Message</th>
+              <th>Mood</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="chats-tbody">
+            <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">
+              <div class="spinner" style="margin:0 auto 8px;"></div> Loading…
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

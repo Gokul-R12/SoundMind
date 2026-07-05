@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundMind — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎵</div>
+      <span>SoundMind</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" id="nav-dashboard" onclick="window.location.href='dashboard.html'">
+        <span class="nav-icon">🏠</span> <span>Dashboard</span>
+      </div>
+      <div class="nav-item" id="nav-chatbot" onclick="window.location.href='chatbot.html'">
+        <span class="nav-icon">🤖</span> <span>AI Chatbot</span>
+      </div>
+      <div class="nav-item" id="nav-trending" onclick="scrollToSection('trending-section')">
+        <span class="nav-icon">🔥</span> <span>Trending</span>
+      </div>
+      <div class="nav-item" id="nav-favorites" onclick="scrollToSection('favorites-section')">
+        <span class="nav-icon">❤️</span> <span>Favorites</span>
+      </div>
+      <div class="nav-item" id="nav-recent" onclick="scrollToSection('recent-section')">
+        <span class="nav-icon">🕐</span> <span>Recent</span>
+      </div>
+
+      <div class="nav-section-label" style="margin-top:8px;">Discover</div>
+      <div class="nav-item" onclick="searchMood('happy')">
+        <span class="nav-icon">😊</span> <span>Happy Vibes</span>
+      </div>
+      <div class="nav-item" onclick="searchMood('romantic')">
+        <span class="nav-icon">💕</span> <span>Romantic</span>
+      </div>
+      <div class="nav-item" onclick="searchMood('energetic')">
+        <span class="nav-icon">⚡</span> <span>Energetic</span>
+      </div>
+      <div class="nav-item" onclick="searchMood('calm')">
+        <span class="nav-icon">🌿</span> <span>Calm</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="logout()">
+        <div class="user-avatar" id="sidebar-avatar">?</div>
+        <div class="user-info">
+          <div class="name" id="sidebar-name">Loading…</div>
+          <div class="role">Sign out</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="welcome-greeting">Good to see you 👋</div>
+      <div class="welcome-name" id="welcome-name">Loading…</div>
+      <div class="welcome-sub">Discover Tamil music that matches your mood today.</div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="chatbot.html" class="btn btn-primary">🤖 Open AI Chatbot</a>
+        <button class="btn btn-secondary" onclick="loadTrending()">🔥 Refresh Trending</button>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245,166,35,0.15);">🎵</div>
+        <div class="stat-value" id="stat-recent">—</div>
+        <div class="stat-label">Songs Played</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,92,108,0.15);">❤️</div>
+        <div class="stat-value" id="stat-favs">—</div>
+        <div class="stat-label">Favorites</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(0,212,180,0.15);">🤖</div>
+        <div class="stat-value" id="stat-chats">—</div>
+        <div class="stat-label">Chatbot Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(124,92,252,0.15);">🔥</div>
+        <div class="stat-value">Live</div>
+        <div class="stat-label">Trending Now</div>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div style="margin-bottom:28px;display:flex;gap:10px;">
+      <input type="text" id="search-input" class="form-input" placeholder="Search Tamil songs…" style="flex:1;" onkeydown="if(event.key==='Enter') doSearch()" />
+      <button class="btn btn-primary" onclick="doSearch()">Search</button>
+    </div>
+
+    <!-- SEARCH RESULTS -->
+    <div id="search-results-section" style="display:none;margin-bottom:36px;">
+      <div class="section-header">
+        <div class="section-title">🔍 Search Results</div>
+        <span class="section-link" onclick="clearSearch()">Clear</span>
+      </div>
+      <div class="song-grid" id="search-results"></div>
+    </div>
+
+    <!-- TRENDING -->
+    <div id="trending-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <div class="section-title">🔥 Trending Tamil Songs</div>
+        <span class="section-link" onclick="loadTrending()">Refresh</span>
+      </div>
+      <div class="song-grid" id="trending-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">
+          <div class="spinner" style="margin:0 auto 12px;"></div>
+          <p>Loading trending songs…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDED -->
+    <div id="recommended-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <div class="section-title">✨ Recommended for You</div>
+        <span class="section-link" onclick="loadRecommended()">Refresh</span>
+      </div>
+      <div class="song-grid" id="recommended-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">
+          <div class="spinner" style="margin:0 auto 12px;"></div>
+          <p>Loading recommendations…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT SONGS -->
+    <div id="recent-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <div class="section-title">🕐 Recently Played</div>
+      </div>
+      <div id="recent-grid">
+        <div style="text-align:center;padding:40px;color:var(--text-muted);">
+          <div class="spinner" style="margin:0 auto 12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAVORITES -->
+    <div id="favorites-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <div class="section-title">❤️ My Favorites</div>
+      </div>
+      <div id="favorites-grid">
+        <div style="text-align:center;padding:40px;color:var(--text-muted);">
+          <div class="spinner" style="margin:0 auto 12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHATBOT CARD -->
+    <div style="background:linear-gradient(135deg,#1a2744,#0f1f3d);border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:80px;">
+      <div>
+        <div style="font-size:32px;margin-bottom:10px;">🤖</div>
+        <h3 style="font-size:20px;margin-bottom:6px;">Talk to MoodBot</h3>
+        <p style="color:var(--text-secondary);font-size:14px;max-width:420px;">Share how you're feeling and our AI will recommend the perfect Tamil songs for your current mood.</p>
+      </div>
+      <a href="chatbot.html" class="btn btn-primary btn-lg">Open Chatbot →</a>
+    </div>
+
+  </main>
+</div>
+
+<!-- HIDDEN YouTube Player (off-screen, required by IFrame API) -->
+<div id="yt-hidden-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;pointer-events:none;"></div>
+
+<!-- MUSIC BAR -->
+<div id="music-bar" class="music-bar">
+  <img id="bar-thumb" src="" alt="" class="bar-thumb" />
+  <div class="bar-info">
+    <div class="bar-title" id="bar-title"></div>
+    <div class="bar-channel" id="bar-channel"></div>
+  </div>
+  <div class="bar-controls">
+    <button class="bar-btn" id="bar-play-pause" onclick="barTogglePlay()" title="Play / Pause">▶</button>
+    <button class="bar-btn" onclick="stopSong()" title="Stop">⏹</button>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
